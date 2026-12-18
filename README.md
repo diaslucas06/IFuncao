@@ -6,6 +6,7 @@ Este guia detalha a configuração do ambiente, a criação e população do ban
 
 ## Sumário
 
+- [Componentes](#componentes)
 - [Pré-requisitos](#pré-requisitos)
 - [1. Clonar o repositório](#1-clonar-o-repositório)
 - [2. Configurar o ambiente virtual e instalar as dependências do back-end](#2-configurar-o-ambiente-virtual-e-instalar-as-dependências-do-back-end)
@@ -13,6 +14,15 @@ Este guia detalha a configuração do ambiente, a criação e população do ban
 - [4. Criar/atualizar o banco de dados e executar a carga inicial](#4-criaratualizar-o-banco-de-dados-e-executar-a-carga-inicial)
 - [5. Executar o back-end (FastAPI)](#5-executar-o-back-end-fastapi)
 - [6. Instalar e executar o front-end (Next.js)](#6-instalar-e-executar-o-front-end-nextjs)
+
+## Componentes
+
+- Brenda Walsh de Medeiros Pereira
+- Emilly Mirelly Mariz de Andrade
+- Guilherme Saul dos Santos Saraiva
+- Lucas Gabriel de Araújo Dias
+- Maria Vitória Santos Silva
+- Raissa dos Santos Medeiros
 
 ## Pré-requisitos
 

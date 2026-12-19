@@ -74,6 +74,9 @@ class QuestaoSchema(BaseModel):
     ques_enunciado: str
     ques_imagem_url: Optional[str] = None
     ques_alternativas: Dict[str, str]
+    ques_resposta_correta: Optional[AlternativaEnum] = None
+    ques_resolucao: Optional[str] = None
+    ques_resolucao_imagem_url: Optional[str] = None
 
     class Config:
         from_attributes = True

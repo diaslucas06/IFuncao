@@ -66,5 +66,7 @@ async def responder_questao(
         "mensagem": "Resposta registrada com sucesso!",
         "acertou": acertou,
         "alternativa_escolhida": escolhida,
-        "resposta_correta": correta
+        "resposta_correta": correta,
+        "ques_resolucao": questao.ques_resolucao,
+        "ques_resolucao_imagem_url": questao.ques_resolucao_imagem_url
     }

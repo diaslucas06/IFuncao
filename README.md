@@ -63,7 +63,7 @@ python -m venv venv
 Como o repositório **não possui** um arquivo `requirements.txt` no diretório `backend/`, instale manualmente os pacotes necessários para a API, o mapeamento objeto-relacional, as migrações e o carregamento de variáveis de ambiente:
 
 ```powershell
-pip install fastapi uvicorn sqlalchemy alembic python-dotenv
+pip install fastapi uvicorn sqlalchemy alembic python-dotenv httpx python-jose
 ```
 
 Bibliotecas adicionais importadas por `backend/dependencies.py` ou pelos módulos em `backend/routes/` (como pacotes utilizados para geração/validação de tokens JWT e requisições HTTP à API do SUAP) devem ser instaladas no mesmo ambiente virtual caso ainda não estejam presentes.

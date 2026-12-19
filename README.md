@@ -60,13 +60,11 @@ python -m venv venv
 >
 > Ou, alternativamente, utilize o Prompt de Comando (CMD) executando `venv\Scripts\activate.bat`.
 
-Como o repositório **não possui** um arquivo `requirements.txt` no diretório `backend/`, instale manualmente os pacotes necessários para a API, o mapeamento objeto-relacional, as migrações e o carregamento de variáveis de ambiente:
-
+Com o ambiente virtual ativo, instale todas as dependências do back-end (API, mapeamento objeto-relacional, migrações, autenticação por token, requisições HTTP e carregamento de variáveis de ambiente) a partir do arquivo `requirements.txt`, que está na pasta `backend/`:
+ 
 ```powershell
-pip install fastapi uvicorn sqlalchemy alembic python-dotenv httpx python-jose
+pip install -r requirements.txt
 ```
-
-Bibliotecas adicionais importadas por `backend/dependencies.py` ou pelos módulos em `backend/routes/` (como pacotes utilizados para geração/validação de tokens JWT e requisições HTTP à API do SUAP) devem ser instaladas no mesmo ambiente virtual caso ainda não estejam presentes.
 
 ## 3. Configurar as variáveis de ambiente (.env)
 

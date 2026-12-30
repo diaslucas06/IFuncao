@@ -12,7 +12,8 @@ export default function simulado() {
   const [carregando, setCarregando] = useState<boolean>(true);
   const [respostasUsuario, setRespostasUsuario] = useState<Record<number, string>>({});
   const [resultadoFinal, setResultadoFinal] = useState<any>(null);
-  const [detalhesResultado, setDetalhesResultado] = useState<any[]>([]);
+  const [enviando, setEnviando] = useState(false);
+  const [erroEnvio, setErroEnvio] = useState("");
 
   const searchParams = useSearchParams();
   const etapa = searchParams.get("etapa") || "1";
@@ -30,6 +31,7 @@ export default function simulado() {
     setQuestaoAtual(0);
     setRespostasUsuario({});
     setResultadoFinal(null);
+    setErroEnvio("");
 
     fetch(`http://localhost:8000/simulados/iniciar?etapa=${etapa}`)
       .then((resposta) => {
@@ -79,36 +81,47 @@ export default function simulado() {
     }
   }
   
-  function finalizarSimulado() {
-    const dadosUsuario = localStorage.getItem('usuario');
+  async function finalizarSimulado() {
+    if (enviando) return;
 
-    if (!dadosUsuario) {
-        console.log("Nenhum dado do usuário encontrado");
+    setErroEnvio("");
+    setEnviando(true);
+    try {
+      const token = JSON.parse(localStorage.getItem("usuario") || "null")?.access_token;
+      if (!token) {
+        setErroEnvio("Entre na sua conta para finalizar o simulado.");
         return;
-    }
-    
-    const token = JSON.parse(dadosUsuario).access_token;
+      }
 
-    fetch('http://localhost:8000/simulados/finalizar', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-      body: JSON.stringify({
-        etapa: etapa,
-        respostas: questoes.map((q) => ({
-          ques_id: q.ques_id,
-          alternativa_escolhida: respostasUsuario[q.ques_id] || null
-        }))
-      })
-    })
-    .then(res => res.json())
-    .then(dados => {
-      console.log("Simulado concluido com sucesso:", dados);
-      setResultadoFinal(dados);
-    })
-    .catch(err => console.log("Erro ao concluir simulado:", err));
+      const resposta = await fetch('http://localhost:8000/simulados/finalizar', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          etapa: etapa,
+          respostas: questoes.map((q) => ({
+            ques_id: q.ques_id,
+            alternativa_escolhida: respostasUsuario[q.ques_id] || null
+          }))
+        })
+      });
+
+      if (!resposta.ok) {
+        setErroEnvio(resposta.status === 401
+          ? "Entre novamente na sua conta para finalizar o simulado."
+          : "Não foi possível finalizar o simulado. Tente novamente.");
+        return;
+      }
+
+      const resultado = await resposta.json();
+      setResultadoFinal(resultado);
+    } catch {
+      setErroEnvio("Não foi possível confirmar o envio. Verifique sua conexão e tente novamente.");
+    } finally {
+      setEnviando(false);
+    }
   }
 
   return (
@@ -185,7 +198,8 @@ export default function simulado() {
               </div>
               
               <div className="flex flex-col gap-4 mt-3">
-                <CardSimulado key={questao.ques_id} idQuestao={questao.ques_id} titulo={`Questão ${questaoAtual + 1}`}
+                {erroEnvio && <p role="alert">{erroEnvio}</p>}
+                <CardSimulado enviando={enviando} key={questao.ques_id} idQuestao={questao.ques_id} titulo={`Questão ${questaoAtual + 1}`}
                   enunciado={questao.ques_enunciado} imagemUrl={questao.ques_imagem_url} alternativas={questao.ques_alternativas}
                   alternativaSalva={respostasUsuario[questao.ques_id]} aoResponder={registrarTentativa}
                   proximaQuestao={proximaQuestao} questaoAnterior={questaoAnterior} ehUltimaQuestao={ehUltimaQuestao} finalizarSimulado={finalizarSimulado}
